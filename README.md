@@ -39,5 +39,5 @@ Arrows and Enter to move, Esc to go back, T for theme, G for dev view, M for sou
 ## Credits
 
 - Sci-fi UI Pack is published on Fab by Chiaka Chima. Weapons are the property of Chigraphical Illustrations.
-- Warlord is the property of Just Art Animation Studio.
+- Warlord was a client project. Client details are under NDA.
 - Fonts: Tektur and Chakra Petch, both under the SIL Open Font License.
