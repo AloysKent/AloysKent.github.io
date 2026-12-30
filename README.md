@@ -1,6 +1,6 @@
 # Aloys Kent portfolio
 
-Live at https://aloyskent-ui.netlify.app
+Live at https://aloyskent.github.io
 
 A portfolio site built like a video game main menu. Plain HTML, CSS and JavaScript, with no build step.
 
