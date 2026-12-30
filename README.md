@@ -1,5 +1,7 @@
 # Aloys Kent portfolio
 
+Live at https://aloyskent.github.io
+
 A portfolio site built like a video game main menu. Plain HTML, CSS and JavaScript, with no build step.
 
 ## Run it
@@ -35,7 +37,7 @@ Arrows and Enter to move, Esc to go back, T for theme, G for dev view, M for sou
 
 - Fill in `solved` for each project in `content.js`
 - Replace the captured project screens with the originals
-- Add the original video files, or test the Vimeo player on the live domain
+- Add the original video files, to host them without Vimeo
 
 ## Credits
 
