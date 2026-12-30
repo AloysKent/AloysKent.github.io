@@ -71,7 +71,7 @@ const V = {
   },
   marketplace: () => `<div class="page">${bar('Marketplace')}<h2 data-scramble>Sci-fi UI Pack</h2><p class="lead">Menus, HUD, radial wheel, store, lobby, skill tree, inventory and settings for Unreal Engine 5.2 to 5.9. Works with keyboard, mouse and gamepad.</p><div class="btns">${btn('Get it on Fab', FAB)}${btn('How I built it', '#case-scifi', 1)}</div>${reels(PROJECTS[0])}${wheel()}<p class="note">${PROJECTS[0].credit}</p></div>`,
   about: () => `<div class="page">${bar('About')}<div class="duo"><div><h2 data-scramble>About</h2><p class="lead">${ME.about}</p>${stats([['3+ years', 'In game UI'], ['Unreal + Unity', 'Engines'], ['Abuja', 'Nigeria']])}<h3>What I do</h3>${rows(HATS)}<h3>Toolkit</h3><div class="chips">${TOOLS.map(x => `<span>${x}</span>`).join('')}</div><div class="btns">${btn('Résumé', '#resume')}${btn('Contact', '#contact', 1)}</div></div><div class="side">${hero()}</div></div></div>`,
-  resume: () => `<div class="page">${bar('Résumé')}<div class="duo"><div><div class="paper">${cvHTML()}</div><div class="btns">${EMBED ? '<button class="btn" id="pdf">Save as PDF</button>' : ''}<button class="btn" id="copy">Copy as text</button>${btn('Contact me', '#contact', 1)}</div></div><div class="side">${hero()}</div></div></div>`
+  resume: () => `<div class="page">${bar('Résumé')}<div class="duo"><div><div class="btns"><button class="btn" id="dl">Download CV</button><button class="btn alt" id="copy">Copy as text</button>${btn('Contact me', '#contact', 1)}</div><div class="paper">${cvHTML()}</div></div><div class="side">${hero()}</div></div></div>`
 };
 function wheel() {
   const names = ['Rifle', 'SMG', 'Sniper', 'Pistol', 'Rocket', 'Blade', 'Drone', 'Medkit'], pt = (a, r) => `${(200 + r * Math.cos(a)).toFixed(1)} ${(200 + r * Math.sin(a)).toFixed(1)}`;
@@ -122,10 +122,21 @@ document.addEventListener('click', async e => {
   if (pv && (pv.dataset.file || EMBED)) { e.preventDefault(); const el = document.createElement(pv.dataset.file ? 'video' : 'iframe'); if (pv.dataset.file) { el.src = pv.dataset.file; el.controls = true; } else { el.src = `https://player.vimeo.com/video/${pv.dataset.vid}?autoplay=1&title=0&byline=0&portrait=0`; el.allow = 'autoplay; fullscreen; picture-in-picture'; el.title = 'Video player'; } pv.parentNode.replaceChildren(el); if (el.play) el.play(); if (snd.music) toggle('music', '#bMusic'); }
   if (z) zoom(z);
   if (tab) { $$('[data-tab]').forEach(b => b.setAttribute('aria-selected', b === tab)); $$('.card').forEach(c => { c.classList.remove('on'); c.hidden = tab.dataset.tab !== 'all' && !c.dataset.tags.split(',').includes(tab.dataset.tab); }); sel = 0; sfx('select'); }
-  if (t.id === 'pdf') window.print();
+  if (t.id === 'dl') saveCV(t);
   if (t.id === 'copy') { try { await navigator.clipboard.writeText($('#paper').innerText); t.textContent = 'Copied'; } catch (x) { getSelection().selectAllChildren($('#paper')); t.textContent = 'Selected, press Ctrl+C'; } }
   wheelPick(t);
 });
+/* Download CV: Claude's preview has its own save prompt, a normal website uses a plain download */
+const claudeSave = window.claude && window.claude.use ? window.claude.use('downloads') : null;
+async function saveCV(b) {
+  const file = new Blob([Uint8Array.from(atob(CV_PDF), c => c.charCodeAt(0))], { type: 'application/pdf' }), name = 'Aloys_Kent_CV.pdf';
+  try {
+    if (claudeSave) { const d = await claudeSave; if (!d) throw 0; await d.save({ filename: name, data: file }); }
+    else { const l = document.createElement('a'); l.href = URL.createObjectURL(file); l.download = name; l.click(); setTimeout(() => URL.revokeObjectURL(l.href), 9000); }
+    b.textContent = 'Downloaded'; sfx('ready');
+  } catch (e) { b.textContent = 'Not saved, try again'; }
+  setTimeout(() => { b.textContent = 'Download CV'; }, 2600);
+}
 function wheelPick(t) { const w = t.closest && t.closest('[data-w]'); if (!w || w.classList.contains('on')) return; const b = w.closest('.wheelbox'); $$('path', b).forEach(p => p.classList.toggle('on', p === w)); $('.eq', b).textContent = w.dataset.w; sfx('hover'); }
 document.addEventListener('pointerover', e => wheelPick(e.target)); document.addEventListener('focusin', e => wheelPick(e.target));
 function back() { if (!light.hidden) { unzoom(); return; } const v = route()[0]; if (v !== 'home') { sfx('back'); location.hash = v === 'case' ? 'work' : 'home'; } }

@@ -41,7 +41,7 @@ const PROJECTS = [
     credit: '' }
 ];
 const MENU = [
-  ['work', 'Work', '3 game UI projects'], ['marketplace', 'Marketplace', 'Sci-fi UI Pack on Fab'], ['resume', 'Résumé', 'One page'],
+  ['work', 'Work', '3 game UI projects'], ['marketplace', 'Marketplace', 'Sci-fi UI Pack on Fab'], ['resume', 'Résumé', 'View and download'],
   ['about', 'About', 'My journey and toolkit'], ['contact', 'Contact', 'Open to work']
 ];
 const CONTACT = [

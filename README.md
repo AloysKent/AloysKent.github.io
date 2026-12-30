@@ -16,6 +16,7 @@ Open http://localhost:8000.
 | --- | --- |
 | `content.js` | All project text, links and videos. Start here to edit the site. |
 | `cv.js`, `cv.css` | The CV text and its layout |
+| `cv-file.js` | The PDF behind the Download CV button. Run `python3 tools/make_cv.py` after editing `cv.js`. |
 | `app.js` | Pages, navigation, mascot, wordmark, theme and dev view |
 | `fx.js` | Cursor ball, lightning, shake, target lock and OVERLOAD. Tune it in `FEEL` at the top. |
 | `audio.js` | Music and sound effects, generated in code |
