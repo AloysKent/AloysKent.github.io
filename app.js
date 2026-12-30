@@ -4,6 +4,8 @@ const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { ret
 const calmOS = matchMedia('(prefers-reduced-motion:reduce)').matches, saved = store.get('motion');
 const opt = { flash: store.get('flash') ? store.get('flash') === '1' : !calmOS, motion: saved ? saved === '1' : !calmOS };
 document.body.classList.toggle('calm', !opt.motion);
+/* Netlify's free plan shows a badge in the bottom-right corner, so lift our buttons above it */
+document.body.classList.toggle('badge', /\.netlify\.app$/.test(location.hostname));
 
 /* ---------- PATCH, the mascot ---------- */
 const hero = () => `<svg class="hero" viewBox="0 0 420 640" role="img" aria-label="Patch, a visor-headed UI spirit">

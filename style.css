@@ -102,6 +102,7 @@ body.dev .mark path{stroke-width:2!important;stroke:var(--lime)!important}body.d
 #hud button{background:var(--lime);color:var(--ink);padding:9px 13px;font-size:14px;box-shadow:3px 3px 0 var(--ink)}
 #hud button[aria-pressed=false]{background:var(--panel);color:var(--cream);text-decoration:line-through}
 #hud #bSet{background:var(--ink);color:var(--cream)}
+body.badge #hud{bottom:66px}
 #meter{position:fixed;left:0;top:0;z-index:26;pointer-events:none;opacity:0;font-size:13px;display:flex;gap:8px;align-items:center;background:var(--ink);color:var(--cream);padding:6px 10px}
 #meter b{width:60px;height:8px;background:#fff3}#meter i{display:block;height:100%;width:0;background:var(--pink)}
 #boot{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:linear-gradient(105deg,var(--ink) 0 58%,var(--vio) 58.1% 80%,var(--pink) 80.1%);padding:20px}
@@ -167,7 +168,7 @@ body.dev .floor{--gl:var(--lime);opacity:.6}
 body.calm *,body.calm *::before{animation:none!important;transition:none!important}
 
 @media(max-width:860px){
- #hud{left:8px;right:8px;bottom:8px;gap:6px;justify-content:flex-end}#hud button{padding:9px 10px}#hud u{display:none}#dev{font-size:13px}
+ body.badge #hud{bottom:64px}body.badge .home{padding-bottom:150px}#hud{left:8px;right:8px;bottom:8px;gap:6px;justify-content:flex-end}#hud button{padding:9px 10px}#hud u{display:none}#dev{font-size:13px}
  #stage{overflow:auto}
  .page{height:auto;min-height:100%;overflow:visible;padding-inline:18px}
  .bar{padding-right:0}
