@@ -34,7 +34,7 @@ const cvRow = (a, b) => `<div class="row"><b role="heading" aria-level="4">${cvT
 const cvHTML = () => `<div class="cv" id="paper">
 <div class="nm" role="heading" aria-level="2">${ME.first} ${ME.last}</div><div class="ti">${CV.title}</div>
 <div class="ct">${[ME.place, ME.phone, cvLink(ME.email, 'mailto:' + ME.email)].filter(Boolean).join(' · ')}</div>
-<div class="ct">${cvLink('artstation.com/aloyskent6', 'https://www.artstation.com/aloyskent6')} · ${cvLink('linkedin.com/in/aloys-kent-5b1261211', 'https://www.linkedin.com/in/aloys-kent-5b1261211/')}</div>
+<div class="ct">${cvLink('aloyskent.github.io', 'https://aloyskent.github.io/')} · ${cvLink('artstation.com/aloyskent6', 'https://www.artstation.com/aloyskent6')} · ${cvLink('linkedin.com/in/aloys-kent-5b1261211', 'https://www.linkedin.com/in/aloys-kent-5b1261211/')}</div>
 <div class="hi">${CV.highlight}</div>
 ${cvHead('Summary')}<p>${CV.summary}</p>
 ${cvHead('Experience')}${CV.jobs.map(j => `<div class="job">${cvRow(j.role, j.dates)}<div class="su">${[j.org, j.engine, j.source].filter(Boolean).join(' · ')}</div><ul>${j.points.map(p => `<li>${cvText(p)}</li>`).join('')}</ul></div>`).join('')}
