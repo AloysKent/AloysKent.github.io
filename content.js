@@ -51,4 +51,4 @@ const CONTACT = [
   ['ArtStation', 'https://www.artstation.com/aloyskent6', 'aloyskent6']
 ];
 const HATS = [['UI artist', 'Panels, buttons, icons and full screens'], ['Motion', 'Animated buttons, transitions and menu flow'], ['UI programmer', 'Unreal widgets and Blueprints, Unity UI Toolkit'], ['UI engineer', 'Interfaces that hold up across devices and platforms']];
-const TOOLS = ['Unreal Engine', 'Unreal materials', 'Blueprints', 'Unity', 'UI Toolkit', 'Figma', 'Photoshop', 'Illustrator', 'HUD design', 'UX design', 'Prototyping', 'UI animation'];
+const TOOLS = ['Unreal Engine', 'Unreal materials', 'Blueprints', 'Unity', 'C#', 'UI Toolkit', 'Rive Editor', 'After Effects', 'Figma', 'Photoshop', 'Illustrator', 'HUD design', 'UX design', 'Prototyping', 'UI animation'];

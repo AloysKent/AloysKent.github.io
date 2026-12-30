@@ -21,8 +21,8 @@ const CV = {
   ],
   skills: [
     ['Game UI', 'HUD design, menus, wireframes, user flows, UI animation, icons, localization, UX design'],
-    ['UI Engineering', 'Unreal widgets, Blueprints, UE materials, Unity UI Toolkit, Doozy UI, Playmaker'],
-    ['Tools', 'Unreal Engine, Unity, Figma, Photoshop, Illustrator'],
+    ['UI Engineering', 'C#, Unreal widgets, Blueprints, UE materials, Unity UI Toolkit, Doozy UI, Playmaker'],
+    ['Tools', 'Unreal Engine, Unity, Rive Editor, Figma, After Effects, Photoshop, Illustrator'],
     ['Platforms', 'PC, console and mobile · keyboard, mouse, touch and gamepad input']
   ],
   degree: 'B.Sc., Medical Microbiology', years: '2016 – 2021', school: 'Abia State University (ABSU)', extra: []
